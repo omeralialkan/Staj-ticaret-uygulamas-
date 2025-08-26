@@ -1,0 +1,11 @@
+.custom-ps {
+  padding-left: 80px; 
+}
+a {
+    text-decoration: none;
+}
+.list-group-item.active {
+    background-color: #ffc107 !important; 
+    border-color: #ffc107 !important;     
+    color: #000 !important;            
+}

@@ -1,0 +1,66 @@
+<?php
+    require "libs/variables.php";
+    require "libs/functions.php";
+
+    if(!isAdmin()) {
+        header("Location: unauthorize.php");
+    }
+?>
+
+<?php include "partials/_message.php" ?>
+<?php include "partials/_header.php" ?>
+<?php include "partials/_navbar.php" ?>
+
+<div class="container my-3">
+
+<div class="row">
+    <div class="col-12">
+        <div class="border p-2 mb-2">
+            <a href="course-create.php" class="btn btn-primary">Urun Ekle</a>
+        </div>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th style="width:50px;">Id</th>
+                    <th style="width:120px;">Resim</th>
+                    <th>Urun_adi</th>
+                    <th style="width:200px;">Kategori_id</th>
+                    <th style="width:50px;">Onay</th>
+                    <th style="width:50px;">Anasayfa</th>
+                    <th style="width:130px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php $sonuc = getCourses(false,false); while($urun = mysqli_fetch_assoc($sonuc)): ?>
+                    <tr>
+                        <td><?php echo $urun["id"]?></td>
+                        <td><img class="img-fluid" src="img/<?php echo $urun["resim"] ?>" alt=""></td>
+                        <td><?php echo $urun["urun_ismi"]?></td>
+                        <td>
+                            <?php echo $urun["kategori_id"]?>
+                        </td>
+                        <td>
+                            <?php if ($urun["onay"]): ?>
+                                <i class="fas fa-check"></i>
+                            <?php else: ?>
+                                <i class="fas fa-times"></i>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <?php if ($urun["fiyat"]): ?>
+                                <i class="fas fa-check"></i>
+                            <?php else: ?>
+                                <i class="fas fa-times"></i>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <a href="course-edit.php?id=<?php echo $urun["id"];?>" class="btn btn-primary btn-sm">Edit</a>
+                            <a href="course-delete.php?id=<?php echo $urun["id"];?>" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                <?php endwhile; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<?php include "partials/_footer.php" ?>
